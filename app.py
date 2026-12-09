@@ -7,6 +7,7 @@ from urllib.parse import quote
 from shiny import App, ui, render, reactive
 import pandas as pd
 import folium
+from folium.plugins import MeasureControl
 from PIL import Image
 from starlette.requests import Request
 from starlette.responses import FileResponse, PlainTextResponse
@@ -501,6 +502,12 @@ def server(input, output, session):
         initial_location = [20.7, -157.5]
         initial_zoom = 7
 
+        if not map_df.empty:
+            reference_longitude = map_df["MAP_LONGITUDE"].mean()
+            initial_location[1] += 360 * round(
+                (reference_longitude - initial_location[1]) / 360
+            )
+
         if selected_site != "-- Select Site ID --":
             site_row = map_df[map_df['OCC_SITEID'] == selected_site]
             if site_row.empty:
@@ -524,7 +531,12 @@ def server(input, output, session):
             tiles='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
             attr='Esri World Imagery'
         )
-        if selected_site == "-- Select Site ID --" and not map_df.empty:
+        MeasureControl(primary_length_unit="miles").add_to(m)
+        if (
+            selected_site == "-- Select Site ID --"
+            and (selected_region != "ALL" or selected_year != "ALL")
+            and not map_df.empty
+        ):
             m.fit_bounds(
                 [
                     [map_df["LATITUDE"].min(), map_df["MAP_LONGITUDE"].min()],
