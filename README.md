@@ -82,16 +82,28 @@ View a full-resolution photo:
    shiny run app.py
    ```
 
-   Sites with an available orthomosaic show an **Open Orthomosaic** link.
-   Links to the orthomosaic in Google Cloud Storage.
+   Sites with an indexed orthomosaic link to its PNG preview in the public GCS
+   `Orthomosaic_DEM/previews/` prefix.
+
+5. Generate and upload previews from the indexed TIFFs in GCS. The Google Cloud
+   SDK must be installed and authenticated with permission to read the TIFFs
+   and write previews to the bucket:
+   ```bash
+   python scripts/upload_orthomosaic_previews.py --site-id OCC-HAW-002
+   ```
+
+   Start with one site to verify access and the result. Omit `--site-id` to
+   process the full index. The script converts TIFFs in temporary local storage
+   and asks for confirmation before uploading PNGs; use `--overwrite` only when
+   you intend to replace existing previews.
 
 ## Deployment
 
 When deploying, include `app.py`, `requirements.txt`, the site data CSVs in
 `_data/`, the `2024_site_orthomosaic_index.csv` manifest, all three generated
 `bucket_photo_index_<year>.csv` manifests, and the logo file under `icons/`.
-The orthomosaics and photo image files remain in Google Cloud Storage; they
-are not downloaded into the deployment bundle.
+The orthomosaics, preview PNGs, and photo image files remain in Google Cloud
+Storage; they are not downloaded into the deployment bundle.
 
 ## Resources
 - Related metadata for this ESA project is described here: https://www.fisheries.noaa.gov/inport/item/76360
