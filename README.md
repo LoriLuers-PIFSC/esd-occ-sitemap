@@ -83,7 +83,7 @@ View a full-resolution photo:
    ```
 
    Sites with an indexed orthomosaic open their converted PNG from the public GCS
-   `fixed_sites_orthos_png` prefix in a new browser tab.
+   `HARAMP24/fixed_sites_orthos_png` prefix in a new browser tab.
 
 ## Deployment
 
