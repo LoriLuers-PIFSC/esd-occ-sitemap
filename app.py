@@ -62,12 +62,11 @@ PHOTO_COLLECTIONS = {
 ASSETS_DIR = os.path.join(BASE_DIR, "assets")
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
-# Base GCS URL for orthomosaics
+# Base GCS URL for converted orthomosaic PNGs
 GCS_ORTHO_BASE_URL = (
-    "https://storage.googleapis.com/nmfs_odp_pifsc/"
-    "PIFSC/ESD/ARP/Fixed_Sites_Projects/occ_map_maker/HARAMP24/Orthomosaic_DEM"
+    "https://storage.googleapis.com/nmfs-dev-uc1-pifsc/"
+    "Optical/PHOTOMOSAIC%20(1)/HARAMP/fixed_sites_orthos_png"
 )
-GCS_ORTHO_PREVIEW_BASE_URL = f"{GCS_ORTHO_BASE_URL}/previews"
 ORTHOMOSAIC_INDEX_PATH = os.path.join(DATA_DIR, "2024_site_orthomosaic_index.csv")
 
 # -----------------------------------------------------------------------------
@@ -633,13 +632,10 @@ def server(input, output, session):
             orthomosaic_filename = orthomosaics_by_site.get(site_id)
             orthomosaic_link = ""
             if orthomosaic_filename:
+                png_filename = f"{os.path.splitext(orthomosaic_filename)[0]}.png"
                 orthomosaic_url = (
-                    f"{GCS_ORTHO_PREVIEW_BASE_URL}/"
-                    f"{quote(site_id, safe='')}.png"
-                )
-                full_orthomosaic_url = (
                     f"{GCS_ORTHO_BASE_URL}/"
-                    f"{quote(orthomosaic_filename, safe='')}"
+                    f"{quote(png_filename, safe='')}"
                 )
                 orthomosaic_link = (
                     "<div style='margin: 8px 0;'>"
@@ -649,11 +645,7 @@ def server(input, output, session):
                     "style='display: inline-block; "
                     "padding: 6px 10px; background: #3498DB; color: white; "
                     "border-radius: 4px; text-decoration: none;'>"
-                    "Open Preview</a> "
-                    "<a "
-                    f"href='{html.escape(full_orthomosaic_url, quote=True)}' "
-                    "target='_blank' rel='noopener noreferrer'>"
-                    "Full-resolution TIFF</a></div>"
+                    "Open Orthomosaic</a></div>"
                 )
 
             popup_html = f"""
