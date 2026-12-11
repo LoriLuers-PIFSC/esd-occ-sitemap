@@ -82,15 +82,15 @@ View a full-resolution photo:
    shiny run app.py
    ```
 
-   Sites with an available orthomosaic show an **Open Orthomosaic** link.
-   Links to the orthomosaic in Google Cloud Storage.
+   Sites with an indexed orthomosaic open their converted PNG from the public GCS
+   `fixed_sites_orthos_png` prefix in a new browser tab.
 
 ## Deployment
 
 When deploying, include `app.py`, `requirements.txt`, the site data CSVs in
 `_data/`, the `2024_site_orthomosaic_index.csv` manifest, all three generated
 `bucket_photo_index_<year>.csv` manifests, and the logo file under `icons/`.
-The orthomosaics and photo image files remain in Google Cloud Storage; they
+The orthomosaic PNGs and photo image files remain in Google Cloud Storage; they
 are not downloaded into the deployment bundle.
 
 ## Resources
