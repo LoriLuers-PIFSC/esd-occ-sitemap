@@ -64,8 +64,9 @@ os.makedirs(ASSETS_DIR, exist_ok=True)
 
 # Base GCS URL for converted orthomosaic PNGs
 GCS_ORTHO_BASE_URL = (
-    "https://storage.googleapis.com/nmfs-dev-uc1-pifsc/"
-    "Optical/PHOTOMOSAIC%20(1)/HARAMP/fixed_sites_orthos_png"
+    "https://storage.googleapis.com/nmfs_odp_pifsc/"
+    "PIFSC/ESD/ARP/Fixed_Sites_Projects/occ_map_maker/"
+    "HARAMP24/fixed_sites_orthos_png"
 )
 ORTHOMOSAIC_INDEX_PATH = os.path.join(DATA_DIR, "2024_site_orthomosaic_index.csv")
 
